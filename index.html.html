@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AIStar — Automação Inteligente para Pequenos Negócios</title>
+  <meta name="description" content="Landing page de uma startup fictícia com produto, equipe e formulário de inscrição." />
+  <style>
+    :root{
+      --bg:#ffffff; --card:#f9f9f9; --muted:#555; --primary:#e60000; --accent:#ff4d4d; --text:#1a1a1a;
+      --radius:18px; --shadow:0 10px 30px rgba(0,0,0,.15);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,"Helvetica Neue",Arial; color:var(--text); background:var(--bg);
+    }
+    .container{ max-width:1100px; margin:0 auto; padding:0 20px }
+    header{ position:sticky; top:0; backdrop-filter:saturate(160%) blur(8px); background:rgba(255,255,255,.9); border-bottom:1px solid #ddd; z-index:10 }
+    .nav{ display:flex; align-items:center; justify-content:space-between; padding:14px 0 }
+    .brand{ display:flex; gap:10px; align-items:center; font-weight:700; letter-spacing:.3px; color:var(--primary) }
+    .logo{ width:32px; height:32px; border-radius:8px; background:linear-gradient(135deg,var(--primary),var(--accent)); box-shadow:var(--shadow) }
+    .cta{ display:inline-block; padding:10px 16px; border-radius:12px; background:linear-gradient(135deg,var(--primary),#ff8080); color:#fff; font-weight:700; text-decoration:none }
+
+    .hero{ padding:64px 0 24px }
+    .hero-grid{ display:grid; grid-template-columns:1.25fr 1fr; gap:28px; align-items:center }
+    h1{ font-size:clamp(28px,6vw,48px); line-height:1.15; margin:0 0 12px; color:var(--primary) }
+    .lead{ color:var(--muted); margin:0 0 20px }
+    .card{ background:#fff; border:1px solid #ddd; border-radius:var(--radius); padding:22px; box-shadow:var(--shadow) }
+    .badges{ display:flex; gap:10px; flex-wrap:wrap; margin:16px 0 0 }
+    .badge{ padding:6px 10px; border-radius:999px; background:#f0f0f0; border:1px solid #ddd; color:#333; font-size:13px }
+
+    section{ padding:42px 0 }
+    h2{ font-size:clamp(22px,4vw,34px); margin:0 0 10px; color:var(--primary) }
+    .sub{ color:var(--muted); margin:0 0 24px }
+
+    /* Produto */
+    .product{ display:grid; grid-template-columns:1fr 1fr; gap:20px }
+    .product figure{ margin:0 }
+    .shot{ width:100%; border-radius:14px; display:block; border:1px solid #ddd }
+
+    /* Equipe */
+    .team{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px }
+    .member{ text-align:center; padding:18px; border:1px solid #ddd; border-radius:var(--radius); background:#fff }
+    .avatar{ width:96px; height:96px; border-radius:50%; display:block; margin:0 auto 10px; object-fit:cover; border:2px solid #ccc }
+    .role{ color:var(--muted); font-size:14px }
+
+    /* Form */
+    form{ display:grid; gap:14px }
+    label{ font-weight:600 }
+    input, select{ width:100%; padding:12px 14px; border-radius:12px; border:1px solid #ddd; background:#fff; color:var(--text) }
+    input::placeholder{ color:#aaa }
+    .grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:14px }
+    button{ padding:12px 16px; border-radius:12px; border:0; background:linear-gradient(135deg,var(--primary),var(--accent)); color:#fff; font-weight:800; cursor:pointer }
+    button:focus, input:focus, select:focus{ outline:2px solid var(--primary); outline-offset:2px }
+
+    footer{ padding:40px 0; color:#555; border-top:1px solid #ddd; margin-top:40px; font-size:14px; text-align:center }
+
+    @media (max-width: 900px){
+      .hero-grid, .product{ grid-template-columns:1fr }
+      .team{ grid-template-columns:1fr 1fr }
+    }
+    @media (max-width: 620px){ .team{ grid-template-columns:1fr } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="logo" aria-hidden="true"></span> AIStar</div>
+      <a class="cta" href="#inscricao">Quero me inscrever</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <h1>Automatize tarefas e ganhe tempo — sem código</h1>
+          <p class="lead">A AIStar conecta seus sistemas e cria fluxos inteligentes para responder clientes, atualizar planilhas e enviar notificações em segundos.</p>
+          <div class="card">
+            <strong>Por que AIStar?</strong>
+            <div class="badges">
+              <span class="badge">Integração em minutos</span>
+              <span class="badge">Painel em tempo real</span>
+              <span class="badge">Privacidade primeiro</span>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img class="shot" src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80" alt="Painel do produto mostrando um computador moderno"/>
+        </div>
+      </div>
+    </section>
+
+    <section id="produto">
+  <h2>O produto</h2>
+  <p>
+    Conecte WhatsApp, e-mail e planilhas; arraste e solte etapas; publique com 1 clique. 
+    Tudo com auditoria e métricas.
+  </p>
+  <div class="produto-imagens">
+    <img src="https://media.istockphoto.com/id/1441701561/pt/foto/smart-industry-concept-with-people-working-together.webp?a=1&b=1&s=612x612&w=0&k=20&c=HsueKGlshpstfFGE6sQRRUFe-w-CxmeO4n0wfxie5Zo=" 
+         alt="Exemplo de automação disparando respostas a clientes" 
+         width="400" height="250">
+    <img src="https://media.istockphoto.com/id/2220453769/pt/foto/cybersecurity-microchip-with-glowing-red-shield.webp?a=1&b=1&s=612x612&w=0&k=20&c=JbqeYJ2n_Vp49Cs-W_soA0-BAt2GfStSaLK7fMUDtsQ=" 
+         alt="Exemplo de dashboard com métricas em tempo real" 
+         width="400" height="250">
+  </div>
+</section>
+
+
+    <section id="equipe">
+      <h2>Nosso time</h2>
+      <p class="sub">Uma equipe pequena, focada e apaixonada por UX e confiabilidade.</p>
+      <div class="team">
+        <article class="member">
+          <img class="avatar" src="https://picsum.photos/id/64/300/300" alt="Foto de Ana Souza" />
+          <div><strong>Ana Souza</strong></div>
+          <div class="role">CEO & Produto</div>
+        </article>
+        <article class="member">
+          <img class="avatar" src="https://randomuser.me/api/portraits/men/75.jpg" alt="Foto de Bruno Lima, homem de barba e óculos escuros" />
+          <div><strong>Bruno Lima</strong></div>
+          <div class="role">CTO & Engenharia</div>
+        </article>
+        <article class="member">
+          <img class="avatar" src="https://picsum.photos/id/319/300/300" alt="Foto de Carla Ribeiro" />
+          <div><strong>Carla Ribeiro</strong></div>
+          <div class="role">Design & Pesquisa</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="inscricao">
+      <h2>Inscreva-se</h2>
+      <p class="sub">Receba novidades e convites para o beta fechado.</p>
+      <form action="#" method="post" class="card" novalidate>
+        <div class="grid-2">
+          <div>
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" placeholder="Seu nome completo" required />
+          </div>
+          <div>
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" placeholder="voce@exemplo.com" required />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="cidade">Cidade</label>
+            <input id="cidade" name="cidade" type="text" placeholder="Sua cidade" required />
+          </div>
+          <div>
+            <label for="estado">Estado</label>
+            <select id="estado" name="estado" required>
+              <option value="">Selecione…</option>
+              <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+              <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+              <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+              <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+              <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+              <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
+              <option>SP</option><option>SE</option><option>TO</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit">Quero saber mais</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2025 AIStar. Protótipo acadêmico — apenas para fins educacionais.</div>
+  </footer>
+</body>
+</html>
